@@ -1,6 +1,7 @@
 #pragma once
 
-#include "Interfaces.hpp"
+#include "IDiagnosable.hpp"
+#include "IReportable.hpp"
 #include <string>
 #include <string_view>
 

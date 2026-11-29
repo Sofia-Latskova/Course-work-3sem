@@ -4,10 +4,12 @@
 #include "quadcopter.hpp"
 #include "battery.hpp"
 #include "flight-task.hpp"
-#include "Interfaces.hpp"
 #include "ScanResult.hpp"
 #include "exceptions.hpp"
 #include "AlertPolicies.hpp"
+#include "IScannable.hpp"
+#include "IDiagnosable.hpp"
+#include "IReportable.hpp"
 
 #include <iostream>
 #include <memory>

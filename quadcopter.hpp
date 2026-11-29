@@ -1,5 +1,6 @@
 #pragma once
-#include "Interfaces.hpp"
+#include "IDiagnosable.hpp"
+#include "IReportable.hpp"
 #include "battery.hpp"
 
 #include <string>

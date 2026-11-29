@@ -1,7 +1,6 @@
 #pragma once
 
 #include "quadcopter.hpp"
-#include "Interfaces.hpp"
 #include "IAlertPolicy.hpp"
 #include "ScanResult.hpp"
 #include <string>

@@ -1,5 +1,5 @@
 #pragma once
-#include "Interfaces.hpp"
+#include "IScannable.hpp"
 #include "BaseSensor.hpp"
 #include <memory>
 #include <string>
