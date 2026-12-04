@@ -6,10 +6,10 @@
 namespace firewatch {
     //конструктор с параметрами
     BaseSensor::BaseSensor(std::string_view serial, std::shared_ptr<Quadcopter> quadcopter)
-        : m_id{ NextId() }
-        , m_serial{ serial }
-        , m_durability{ 10 + (std::rand() % 41) }
+        : m_serial{ serial }
         , m_quadcopter{ std::move(quadcopter) }
+        , m_id{ NextId() }
+        ,m_durability{ 10 + (std::rand() % 41) }
     {
         std::cout << "[BaseSensor] Создан: " << m_serial
             << " (ID: " << m_id

@@ -15,5 +15,5 @@
 
 # Сборка и запуск
 
-g++ main.cpp –o app
-./app
+g++ -std=c++20 -Wall -Wextra *.cpp -o firewatch
+./firewatch
