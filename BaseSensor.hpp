@@ -5,6 +5,8 @@
 #include <string>
 #include <string_view>
 #include <memory>
+#include <vector>
+#include <ostream>
 
 
 namespace firewatch {
@@ -86,5 +88,16 @@ namespace firewatch {
                 + (IsOperational() ? "OK" : "FAIL");
         }
 
+        // Сравнение датчиков по серийному номеру  
+        bool operator==(const BaseSensor& other) const
+        {
+            return m_serial == other.m_serial;
+        }
+
     };
+    inline std::ostream& operator<<(std::ostream& out, const BaseSensor& sensor)
+    {
+        return out << sensor.Describe(); // внутри сработает позднее связывание (virtual Describe)
+    }
+   
 }
