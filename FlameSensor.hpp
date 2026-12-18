@@ -14,7 +14,7 @@ namespace firewatch {
         int m_intensity{ 0 }; // Интенсивность пламени от 0 до 100 баллов
         mutable int m_lastValue{ 0 };
     public:
-        FlameSensor(std::string_view serial, std::shared_ptr<Quadcopter> quadcopter, int intensity);
+        FlameSensor(std::string_view serial, std::weak_ptr<Quadcopter> quadcopter, int intensity);
 
         ~FlameSensor() override;
 

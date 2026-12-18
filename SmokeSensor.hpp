@@ -15,7 +15,7 @@ namespace firewatch {
 		mutable int m_warmupCounter{ 0 };  // Счетчик прогрева
 		mutable double m_lastValue{ 0.0 };
 	public:
-		SmokeSensor(std::string_view serial, std::shared_ptr<Quadcopter> quadcopter, double smokeLevel);
+		SmokeSensor(std::string_view serial, std::weak_ptr<Quadcopter> quadcopter, double smokeLevel);
 
 		~SmokeSensor() override;
 

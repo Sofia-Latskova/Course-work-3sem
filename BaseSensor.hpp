@@ -17,7 +17,7 @@ namespace firewatch {
     protected:
        std::string m_serial;
        std::string GetHeader() const; //метод только для наследников
-       std::shared_ptr<Quadcopter> m_quadcopter;
+       std::weak_ptr<Quadcopter> m_quadcopter;
 
     private:
         static inline int m_lastId{ 0 }; // Статический счётчик 
@@ -28,7 +28,7 @@ namespace firewatch {
         //доступно снаружи
     public:
         //конструктор с параметрами
-        BaseSensor(std::string_view serial, std::shared_ptr<Quadcopter> quadcopter);
+        BaseSensor(std::string_view serial, std::weak_ptr<Quadcopter> quadcopter);
 
         //виртуальный деструктор virtual - наследники могут менять и в своем классе использовать не от базового, а от своего
         virtual ~BaseSensor() noexcept;
@@ -56,7 +56,7 @@ namespace firewatch {
         [[nodiscard]] int GetId() const { return m_id; }
         [[nodiscard]] const std::string& GetSerial() const { return m_serial; }
         [[nodiscard]] int GetDurability() const { return m_durability; }
-        [[nodiscard]] const std::shared_ptr<Quadcopter>& GetQuadcopter() const { return m_quadcopter; }
+        [[nodiscard]] const std::weak_ptr<Quadcopter>& GetQuadcopter() const { return m_quadcopter; }
 
         // Статический метод 
         static int NextId() { return ++m_lastId; }
