@@ -3,6 +3,7 @@
 #include <compare>
 #include <iomanip>
 #include <ostream>
+#include <span>
 
 namespace firewatch {
 	class RouteDistance
@@ -14,6 +15,8 @@ namespace firewatch {
 		explicit RouteDistance(long long kilometers, int meters=0)
 			:m_meters{ kilometers * 1000 + meters }
 		{ }
+
+        [[nodiscard]] long long GetMeters() const noexcept { return m_meters; }
 
         //составное присваивание
 		RouteDistance& operator+=(RouteDistance other)
@@ -52,6 +55,16 @@ namespace firewatch {
                 << std::setfill(' ') << " м";
         }
     };
+    //любые подряд идущие элементы
+    [[nodiscard]] inline RouteDistance TotalDistance(std::span<const RouteDistance> segments)
+    {
+        RouteDistance sum{};
+        for (const RouteDistance& seg : segments)
+        {
+            sum += seg;
+        }
+        return sum;
+    }
 
 }
 
