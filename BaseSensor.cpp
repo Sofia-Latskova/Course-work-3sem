@@ -5,15 +5,16 @@
 
 namespace firewatch {
     //конструктор с параметрами
-    BaseSensor::BaseSensor(std::string_view serial, std::shared_ptr<Quadcopter> quadcopter)
+    BaseSensor::BaseSensor(std::string_view serial, std::weak_ptr<Quadcopter> quadcopter)
         : m_serial{ serial }
         , m_quadcopter{ std::move(quadcopter) }
         , m_id{ NextId() }
         ,m_durability{ 10 + (std::rand() % 41) }
     {
+        auto q = m_quadcopter.lock();
         std::cout << "[BaseSensor] Создан: " << m_serial
             << " (ID: " << m_id
-            << ", дрон: " << m_quadcopter->GetNumber() << ")\n";
+            << ", дрон: " << (q? q->GetNumber():"нет") << ")\n";
     }
     //оператор копирования
     BaseSensor& BaseSensor::operator=(const BaseSensor& other)
@@ -39,9 +40,10 @@ namespace firewatch {
     //виртуальный метод, наследник может вызвать и переписать свое
     std::string BaseSensor::Describe() const
     {
+        auto q = m_quadcopter.lock();
         std::string result = GetHeader() + "\n";
         result += "ID: " + std::to_string(m_id) + "\n";
-        result += "Дрон: " + m_quadcopter->GetNumber();
+        result += "Дрон: " + (q? q->GetNumber():"нет");
            
         if (m_isBroken) result += "[ДАТЧИК НЕИСПРАВЕН]\n";
         return result;
@@ -50,7 +52,10 @@ namespace firewatch {
     //метод только для наследников
     std::string BaseSensor::GetHeader() const
     {
-        return "--- Датчик [" + m_serial + "] на " + m_quadcopter->GetNumber() + " [" + m_quadcopter->GetStateStr() + "]\n" + " ---";
+        auto q = m_quadcopter.lock();
+        std::string droneNum = q ? q->GetNumber() : "нет";
+        std::string droneState = q ? q->GetStateStr() : "неизвестно";
+        return "--- Датчик [" + m_serial + "] на " + droneNum + " [" + droneState + "]\n ---";
     }
 
     //для слежки за состоянием (износ)

@@ -16,7 +16,7 @@ namespace firewatch {
 
 	public:
 		//конструктор
-		TempSensor(std::string_view serial, std::shared_ptr<Quadcopter> quadcopter, double temperature);
+		TempSensor(std::string_view serial, std::weak_ptr<Quadcopter> quadcopter, double temperature);
 		//деструктор переопределенный под этот класс
 		~TempSensor() override;
 

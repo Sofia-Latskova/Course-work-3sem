@@ -5,7 +5,7 @@
 #include <utility>
 
 namespace firewatch {
-	SmokeSensor::SmokeSensor(std::string_view serial, std::shared_ptr<Quadcopter> quadcopter, double smokeLevel)
+	SmokeSensor::SmokeSensor(std::string_view serial, std::weak_ptr<Quadcopter> quadcopter, double smokeLevel)
 		:BaseSensor(serial, std::move(quadcopter))
 		, m_smokeLevel{ smokeLevel }
 	{
@@ -79,7 +79,7 @@ namespace firewatch {
     std::unique_ptr<BaseSensor> SmokeSensor::Clone() const
     {
         auto copy = std::make_unique<SmokeSensor>(*this);
-        copy->m_quadcopter = std::make_shared<Quadcopter>(*m_quadcopter);
+        copy->m_quadcopter = m_quadcopter;
         return copy;
     }
 

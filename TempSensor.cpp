@@ -7,7 +7,7 @@
 
 namespace firewatch {
 	//конструктор
-	TempSensor::TempSensor(std::string_view serial, std::shared_ptr<Quadcopter> quadcopter, double temperature)
+	TempSensor::TempSensor(std::string_view serial, std::weak_ptr<Quadcopter> quadcopter, double temperature)
 	    : BaseSensor(serial, std::move(quadcopter)) // базовый конструктор
 		, m_temperature{ temperature }
 	{
@@ -49,7 +49,7 @@ namespace firewatch {
 	std::unique_ptr<BaseSensor> TempSensor::Clone() const
 	{
 		auto copy = std::make_unique<TempSensor>(*this);                  // shallow
-		copy->m_quadcopter = std::make_shared<Quadcopter>(*m_quadcopter); // ← deep
+		copy->m_quadcopter = m_quadcopter;
 		return copy;
 	}
 
